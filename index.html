@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>ResearchPro — Crypto & Saham Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--bg2:#0e1118;--bg3:#141720;--bg4:#1a1e2a;
+  --b1:rgba(255,255,255,0.06);--b2:rgba(255,255,255,0.11);--b3:rgba(255,255,255,0.18);
+  --tx:#dde3ef;--mu:#5a6478;--mu2:#404759;
+  --gr:#00e87a;--grb:rgba(0,232,122,.1);--grbo:rgba(0,232,122,.22);
+  --rd:#ff3d5a;--rdb:rgba(255,61,90,.1);--rdbo:rgba(255,61,90,.22);
+  --bl:#4d8cff;--blb:rgba(77,140,255,.1);
+  --am:#ffb020;--amb:rgba(255,176,32,.1);
+  --pu:#9b72ff;--pub:rgba(155,114,255,.1);
+  --r:10px;--r2:16px;--r3:22px;
+  --sh: font-family:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:'Inter',sans-serif;cursor:pointer}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+
+/* ═══ LOADER ═══ */
+#ld{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}
+#ld.out{opacity:0;pointer-events:none}
+.ll{font-family:'Space Grotesk';font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.ll b{color:var(--gr)}
+.lb{width:200px;height:2px;background:var(--bg3);border-radius:1px;overflow:hidden}
+.lf{height:100%;background:var(--gr);border-radius:1px;animation:lfill 2.2s ease forwards}
+@keyframes lfill{from{width:0}to{width:100%}}
+.lm{font-size:12px;color:var(--mu)}
+
+/* ═══ TOPBAR ═══ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:300;height:56px;
+  background:rgba(7,9,15,.93);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;padding:0 20px;gap:14px}
+.logo{font-family:'Space Grotesk';font-size:17px;font-weight:800;color:#fff;letter-spacing:-.02em;flex:1;cursor:pointer}
+.logo b{color:var(--gr)}
+.nav-desktop{display:flex;align-items:center;gap:2px}
+@media(max-width:768px){.nav-desktop{display:none}}
+.nd-btn{font-size:12px;font-weight:600;color:var(--mu);background:none;border:none;padding:6px 12px;border-radius:7px;transition:all .18s}
+.nd-btn:hover{color:var(--tx);background:var(--bg3)}
+.nd-btn.on{color:var(--gr)}
+.live-pill{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--gr);background:var(--grb);border:1px solid var(--grbo);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--gr);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+#clk{font-size:11px;color:var(--mu2);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ═══ TICKER ═══ */
+.ticker-bar{height:30px;background:var(--bg2);border-bottom:1px solid var(--b1);overflow:hidden;display:flex;align-items:center;margin-top:56px}
+.tt{display:flex;gap:28px;white-space:nowrap;animation:ttick 38s linear infinite;padding:0 20px}
+.tt:hover{animation-play-state:paused}
+@keyframes ttick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500}
+.tis{color:var(--mu);font-weight:700;font-size:10px;text-transform:uppercase}
+.up{color:var(--gr)}.dn{color:var(--rd)}
+
+/* ═══ BOTTOM NAV (mobile) ═══ */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:300;height:58px;
+  background:rgba(7,9,15,.97);border-top:1px solid var(--b1);
+  display:grid;grid-template-columns:repeat(7,1fr)}
+@media(min-width:769px){.bnav{display:none}}
+.bnb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:none;border:none;border-top:2px solid transparent;
+  color:var(--mu);font-size:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 2px;transition:all .18s}
+.bnb.on{color:var(--gr);border-top-color:var(--gr)}
+.bni{font-size:16px;line-height:1}
+
+/* ═══ PAGES ═══ */
+body.is-app{padding-bottom:58px}
+.pg{display:none}
+.pg.on{display:block}
+
+/* ═══ ─── LANDING PAGE ─── ═══ */
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 20px 80px;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,232,122,.1) 0%,transparent 65%)}
+.hero-inner{max-width:680px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  color:var(--gr);background:var(--grb);border:1px solid var(--grbo);
+  border-radius:20px;padding:4px 14px;margin-bottom:20px;letter-spacing:.06em;text-transform:uppercase}
+.hero-title{font-family:'Space Grotesk';font-size:clamp(34px,6vw,68px);font-weight:800;
+  color:#fff;line-height:1.06;margin-bottom:18px;letter-spacing:-.03em}
+.hero-title em{font-style:italic;color:var(--gr)}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--mu);max-width:520px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-g{background:var(--gr);color:#000;padding:13px 28px;border-radius:10px;font-weight:700;font-size:14px;border:none;transition:opacity .2s}
+.btn-g:hover{opacity:.85}
+.btn-o{background:transparent;color:var(--tx);padding:13px 28px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--b2);transition:border-color .2s}
+.btn-o:hover{border-color:var(--b3)}
+
+/* SECTIONS */
+.sec{padding:72px 0}
+.sec.alt{background:var(--bg2)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.sec-lbl{font-size:11px;font-weight:700;color:var(--gr);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.sec-title{font-family:'Space Grotesk';font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-.02em}
+.sec-sub{color:var(--mu);font-size:15px;margin-bottom:40px;max-width:560px;line-height:1.7}
+
+/* FRAMEWORK */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden}
+.step{background:var(--bg2);padding:24px 20px}
+.step-n{font-size:11px;font-weight:800;color:var(--gr);letter-spacing:.1em;margin-bottom:10px}
+.step-ico{font-size:24px;margin-bottom:10px}
+.step h3{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.step p{font-size:12px;color:var(--mu);line-height:1.6}
+
+/* COMPARE */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+.cmp-card{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:24px}
+.cmp-card h3{font-family:'Space Grotesk';font-size:16px;font-weight:700;color:#fff;margin-bottom:16px}
+.cmp-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.cmp-card ul li{font-size:13px;color:var(--mu);padding-left:18px;position:relative;line-height:1.5}
+.cmp-card ul li::before{content:'→';position:absolute;left:0;color:var(--gr);font-size:11px;top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;font-weight:600;color:var(--gr);background:var(--grb);border:1px solid var(--grbo);border-radius:20px;padding:3px 10px}
+
+/* TECH TABS (landing) */
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.ltab{font-size:12px;font-weight:600;color:var(--mu);background:var(--bg3);border:1px solid var(--b1);border-radius:7px;padding:6px 14px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.ltab.on{color:var(--gr);border-color:var(--grbo);background:var(--grb)}
+.ind-panel{display:none}
+.ind-panel.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ind-c{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
+.ind-c h4{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#fff;margin-bottom:5px}
+.itag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--amb);color:var(--am);letter-spacing:.06em;margin-left:5px;text-transform:uppercase}
+.ind-c p{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:10px}
+.srow{display:flex;flex-direction:column;gap:4px}
+.sig{font-size:11px;padding:4px 8px;border-radius:4px;border-left:2px solid var(--gr);background:var(--grb);color:var(--mu)}
+.sig.r{border-left-color:var(--rd);background:var(--rdb)}
+
+/* PATTERNS GRID (landing) */
+.pat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.pat-c{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:14px}
+.pat-c h4{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.pat-d{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.bear{background:var(--rdb);color:var(--rd)}.bull{background:var(--grb);color:var(--gr)}.neut{background:var(--amb);color:var(--am)}
+.pat-c p{font-size:11px;color:var(--mu);line-height:1.55}
+.protip{margin-top:20px;background:var(--grb);border:1px solid var(--grbo);border-radius:var(--r);padding:14px;font-size:12px;color:var(--mu);line-height:1.6}
+.protip strong{color:var(--gr)}
+
+/* SPOTLIGHT */
+.spot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.spot-c{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:20px}
+.spot-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.spot-sym{font-family:'Space Grotesk';font-size:22px;font-weight:800;color:#fff}
+.spot-nm{font-size:12px;color:var(--mu)}
+.spot-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+.sp-cr{background:var(--blb);color:var(--bl)}.sp-st{background:var(--amb);color:var(--am)}
+.spot-tag{font-size:11px;font-weight:700;color:var(--gr);background:var(--grb);border-radius:5px;padding:3px 8px;display:inline-block;margin-bottom:12px}
+.spot-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.spot-stat{background:var(--bg4);border-radius:7px;padding:8px 10px}
+.spot-sl{font-size:9px;color:var(--mu2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
+.spot-sv{font-size:13px;font-weight:700;color:#fff}
+.spot-note{font-size:12px;color:var(--mu);line-height:1.55;border-top:1px solid var(--b1);padding-top:10px}
+.disclaimer{margin-top:28px;background:var(--amb);border:1px solid rgba(255,176,32,.25);border-radius:var(--r);padding:14px;font-size:12px;color:var(--mu);line-height:1.6}
+.disclaimer strong{color:var(--am)}
+
+/* PRICING (landing) */
+.plan-toggle{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px}
+.plan-toggle span{font-size:13px;color:var(--mu)}
+.tgl{position:relative;width:44px;height:24px;cursor:pointer}
+.tgl input{opacity:0;width:0;height:0;position:absolute}
+.tgl-t{position:absolute;inset:0;background:var(--bg3);border:1px solid var(--b2);border-radius:12px;transition:all .2s}
+.tgl-t::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;background:var(--mu);border-radius:50%;transition:all .2s}
+.tgl input:checked~.tgl-t{background:var(--grb);border-color:var(--gr)}
+.tgl input:checked~.tgl-t::after{left:23px;background:var(--gr)}
+.save-b{font-size:11px;font-weight:700;background:var(--grb);color:var(--gr);border-radius:20px;padding:2px 8px;border:1px solid var(--grbo)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:36px}
+.plan{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:22px;position:relative}
+.plan.ft{border-color:var(--grbo);background:linear-gradient(135deg,rgba(0,232,122,.05),var(--bg3))}
+.plan-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gr);color:#000;font-size:10px;font-weight:800;border-radius:20px;padding:3px 14px;white-space:nowrap;font-family:'Space Grotesk';letter-spacing:.04em}
+.plan-name{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.plan-price{font-family:'Space Grotesk';font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.plan-price small{font-size:13px;font-weight:400;color:var(--mu)}
+.plan-orig{font-size:11px;color:var(--mu2);text-decoration:line-through;margin-bottom:14px}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.plan-feats li{font-size:12px;color:var(--mu);padding-left:18px;position:relative;line-height:1.4}
+.plan-feats li::before{content:'✓';position:absolute;left:0;color:var(--gr);font-weight:700}
+.plan-feats li.no::before{content:'✕';color:var(--mu2)}
+.plan-feats li.no{color:var(--mu2)}
+.plan-btn{width:100%;padding:11px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--b2);background:transparent;color:var(--tx);transition:opacity .2s}
+.plan-btn.p{background:var(--gr);color:#000;border-color:var(--gr)}
+.plan-btn:hover{opacity:.82}
+
+/* CHECKOUT */
+.co-wrap{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden}
+.co-grid{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:700px){.co-grid{grid-template-columns:1fr}}
+.co-l{padding:28px;border-right:1px solid var(--b1);background:var(--bg4)}
+@media(max-width:700px){.co-l{border-right:none;border-bottom:1px solid var(--b1)}}
+.co-r{padding:28px}
+.co-big{font-family:'Space Grotesk';font-size:32px;font-weight:800;color:#fff;margin:10px 0 6px}
+.promo-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--gr);background:var(--grb);border:1px solid var(--grbo);border-radius:20px;padding:3px 10px;margin-bottom:16px}
+.co-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.co-row{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.co-row.tot{color:#fff;font-weight:700;font-size:14px;padding-top:8px;border-top:1px solid var(--b1);margin-top:4px}
+.co-feats{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.co-feat{font-size:12px;color:var(--mu);padding-left:16px;position:relative}
+.co-feat::before{content:'✓';position:absolute;left:0;color:var(--gr);font-weight:700}
+.fl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;display:block}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--b2);border-radius:8px;padding:11px 13px;font-size:13px;color:var(--tx);outline:none;margin-bottom:12px;transition:border-color .2s;-webkit-appearance:none}
+.fi:focus{border-color:var(--grbo)}
+.fi::placeholder{color:var(--mu2)}
+.cbox{background:var(--bg3);border:1px solid var(--b2);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.cbox:focus-within{border-color:var(--grbo)}
+.cr1{display:flex;align-items:center;padding:11px 13px;border-bottom:1px solid var(--b1);gap:8px}
+.cr1 input{flex:1;background:transparent;border:none;outline:none;font-size:13px;color:var(--tx);min-width:0}
+.cr1 input::placeholder{color:var(--mu2)}
+.cr2{display:grid;grid-template-columns:1fr 1fr}
+.cr2 input{background:transparent;border:none;outline:none;font-size:13px;color:var(--tx);padding:11px 13px}
+.cr2 input::placeholder{color:var(--mu2)}
+.cr2 input:first-child{border-right:1px solid var(--b1)}
+.fsel{width:100%;background:var(--bg3);border:1px solid var(--b2);border-radius:8px;padding:11px 13px;font-size:13px;color:var(--tx);outline:none;margin-bottom:14px;-webkit-appearance:none;cursor:pointer}
+.pay-btn{width:100%;background:var(--gr);color:#000;border:none;border-radius:8px;padding:14px;font-size:14px;font-weight:800;font-family:'Space Grotesk';cursor:pointer;transition:opacity .2s;letter-spacing:.02em}
+.pay-btn:hover{opacity:.85}
+.secure{text-align:center;font-size:11px;color:var(--mu2);margin-top:8px}
+.devnote{margin-top:14px;background:var(--blb);border:1px solid rgba(77,140,255,.25);border-radius:var(--r);padding:12px;font-size:11px;color:var(--mu);line-height:1.6}
+.devnote strong{color:var(--bl)}
+code{font-size:10px;background:var(--bg2);padding:1px 4px;border-radius:3px;color:var(--am)}
+
+/* CTA */
+.cta-box{text-align:center;padding:60px 20px}
+.cta-box h2{font-family:'Space Grotesk';font-size:clamp(22px,4vw,40px);font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-.02em}
+.cta-box p{color:var(--mu);font-size:15px;margin-bottom:28px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--b1);padding:20px;text-align:center;font-size:12px;color:var(--mu2)}
+
+/* ═══ ─── DASHBOARD / APP PAGES ─── ═══ */
+.app-body{padding-bottom:0}
+
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sg.c3{grid-template-columns:repeat(3,1fr)}
+.sg.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.sg.c4{grid-template-columns:repeat(2,1fr)}}
+.sb{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);padding:12px}
+.sl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.sv{font-family:'Space Grotesk';font-size:17px;font-weight:700;color:#fff;line-height:1.1}
+.sc{font-size:11px;font-weight:600;margin-top:3px}
+.pos{color:var(--gr)}.neg{color:var(--rd)}.neu{color:var(--mu)}
+
+/* APP CARD */
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;margin-bottom:12px}
+.ch{padding:11px 14px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#fff;letter-spacing:.01em}
+.cs2{font-size:10px;color:var(--mu);margin-top:1px}
+.rbtn{font-size:11px;font-weight:600;color:var(--gr);background:var(--grb);border:1px solid var(--grbo);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap;transition:opacity .2s;flex-shrink:0}
+.rbtn:hover{opacity:.7}
+
+/* TABLES */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:360px}
+thead th{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;padding:8px 11px;text-align:left;background:var(--bg3);border-bottom:1px solid var(--b1);white-space:nowrap}
+th:not(:first-child):not(:nth-child(2)){text-align:right}
+tbody tr{border-bottom:1px solid var(--b1);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg3)}
+td{padding:9px 11px;font-size:12px;vertical-align:middle;white-space:nowrap}
+td:not(:first-child):not(:nth-child(2)){text-align:right}
+.ci{display:flex;align-items:center;gap:8px}
+.cimg{width:24px;height:24px;border-radius:50%;background:var(--bg4);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--mu)}
+.cn{font-size:12px;font-weight:600;color:#fff}
+.cs3{font-size:10px;color:var(--mu)}
+.rk{font-size:11px;color:var(--mu2)}
+.bge{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700}
+.bge.pos{background:var(--grb);color:var(--gr);border:1px solid var(--grbo)}
+.bge.neg{background:var(--rdb);color:var(--rd);border:1px solid var(--rdbo)}
+.bge.neu{background:var(--bg3);color:var(--mu)}
+.pr{font-size:12px;font-weight:600;color:#fff}
+.mc{font-size:11px;color:var(--mu)}
+
+/* FEAR GREED */
+.fgrow{display:flex;align-items:center;gap:14px;padding:14px}
+.fgc{width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--mu);flex-shrink:0}
+.fgn{font-family:'Space Grotesk';font-size:24px;font-weight:800;line-height:1}
+.fgl{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.fgh{flex:1;display:flex;flex-direction:column;gap:5px}
+.fghr{display:flex;justify-content:space-between;font-size:11px}
+.fghr span:first-child{color:var(--mu)}
+.fghr span:last-child{font-weight:600;color:#fff}
+
+/* ALERTS */
+.alist{padding:10px;display:flex;flex-direction:column;gap:6px}
+.ai{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;background:var(--bg3);border-radius:8px;border:1px solid var(--b1)}
+.adot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.adot.g{background:var(--gr);box-shadow:0 0 5px var(--gr)}
+.adot.r{background:var(--rd);box-shadow:0 0 5px var(--rd)}
+.adot.a{background:var(--am);box-shadow:0 0 5px var(--am)}
+.at{font-size:12px;color:var(--tx);line-height:1.4}
+
+/* APP TABS */
+.atabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;margin-bottom:12px}
+.atabs::-webkit-scrollbar{display:none}
+.atab{font-size:12px;font-weight:600;color:var(--mu);background:var(--bg3);border:1px solid var(--b1);border-radius:7px;padding:6px 13px;white-space:nowrap;cursor:pointer;transition:all .18s;flex-shrink:0}
+.atab.on{color:var(--gr);background:var(--grb);border-color:var(--grbo)}
+
+/* APP SECTION HEAD */
+.ash{display:flex;align-items:baseline;gap:7px;margin-bottom:10px;padding-top:2px}
+.ash h3{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#fff;letter-spacing:.01em}
+.ash span{font-size:10px;color:var(--mu)}
+
+/* HEATMAP */
+.hmap{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+@media(min-width:480px){.hmap{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:700px){.hmap{grid-template-columns:repeat(8,1fr)}}
+.hc{border-radius:7px;padding:9px 5px;text-align:center;cursor:pointer;transition:transform .12s;user-select:none}
+.hc:active{transform:scale(.93)}
+.hs{font-size:12px;font-weight:700;line-height:1.1}
+.hg2{font-size:11px;font-weight:600;margin-top:2px}
+.hm2{font-size:9px;opacity:.75;margin-top:1px}
+
+/* APP TECHNICAL */
+.igrid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:560px){.igrid{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.igrid{grid-template-columns:repeat(3,1fr)}}
+.ic2{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:13px}
+.in2{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#fff;margin-bottom:5px}
+.id3{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:9px}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:560px){.pgrid2{grid-template-columns:repeat(3,1fr)}}
+.pc2{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:12px}
+.pn2{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px;font-family:'Space Grotesk'}
+.ptip{margin-bottom:12px;padding:12px;background:var(--grb);border:1px solid var(--grbo);border-radius:var(--r);font-size:12px;color:var(--mu);line-height:1.6}
+.ptip strong{color:var(--gr)}
+
+/* APP WRAP */
+.awrap{max-width:1200px;margin:0 auto;padding:14px 14px 20px}
+
+/* MISC */
+.empty{text-align:center;padding:24px;color:var(--mu);font-size:12px}
+.stag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--amb);color:var(--am)}
+.itag2{font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;background:var(--blb);color:var(--bl);margin-left:3px}
+.app-pricing .plan{background:var(--bg3)}
+.app-pricing .plan.ft{background:linear-gradient(135deg,rgba(0,232,122,.06),var(--bg3))}
+
+/* APP PRICING CHECKOUT */
+.app-pricing .co-wrap{background:var(--bg3)}
+.app-pricing .co-l{background:var(--bg4)}
+.app-pricing .fi{background:var(--bg4)}
+.app-pricing .cbox{background:var(--bg4)}
+.app-pricing .fsel{background:var(--bg4)}
+
+/* responsive landing */
+@media(max-width:640px){
+  .sec{padding:48px 0}
+  .hero{padding:90px 16px 60px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ll">Research<b>Pro</b></div>
+  <div class="lb"><div class="lf"></div></div>
+  <div class="lm" id="lm">Menghubungkan ke data market...</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo" onclick="gp('home')">Research<b>Pro</b></div>
+  <div class="nav-desktop">
+    <button class="nd-btn on" id="nd-home" onclick="gp('home')">Home</button>
+    <button class="nd-btn" id="nd-dashboard" onclick="gp('dashboard')">📊 Dashboard</button>
+    <button class="nd-btn" id="nd-crypto" onclick="gp('crypto')">₿ Crypto</button>
+    <button class="nd-btn" id="nd-saham" onclick="gp('saham')">🏦 Saham IDX</button>
+    <button class="nd-btn" id="nd-heatmap" onclick="gp('heatmap')">🗺 Heatmap</button>
+    <button class="nd-btn" id="nd-technical" onclick="gp('technical')">📈 Teknikal</button>
+    <button class="nd-btn" id="nd-pricing" onclick="gp('pricing')">⭐ Pro</button>
+  </div>
+  <div class="live-pill"><div class="ldot"></div>Live</div>
+  <div id="clk">--:--:--</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="tt" id="tt"><span class="ti"><span class="tis">Loading...</span></span></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME (LANDING)
+═══════════════════════════════════════ -->
+<div class="pg on" id="pg-home">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Investment Research Guide</div>
+      <h1 class="hero-title">How to Research <em>Crypto</em> &amp; Stocks the Right Way</h1>
+      <p class="hero-sub">From fundamentals to technicals — a complete guide for beginner and intermediate investors to avoid buying the wrong asset.</p>
+      <div class="hero-btns">
+        <button class="btn-g" onclick="gp('dashboard')">🚀 Buka Market Dashboard</button>
+        <button class="btn-o" onclick="document.getElementById('framework').scrollIntoView({behavior:'smooth'})">Explore Framework</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAMEWORK -->
+  <section class="sec alt" id="framework">
+    <div class="wrap">
+      <div class="sec-lbl">Research Framework</div>
+      <div class="sec-title">5 Steps Before You Buy</div>
+      <p class="sec-sub">Don't buy just because it's trending on Twitter. Follow this framework for every asset.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">01</div><div class="step-ico">📋</div><h3>Understand the Business</h3><p>What is being sold? Who are the users? What problem does it solve? Read the whitepaper (crypto) or annual report (stocks).</p></div>
+        <div class="step"><div class="step-n">02</div><div class="step-ico">📊</div><h3>Fundamental Analysis</h3><p>Check revenue, profit, D/E ratio, ROE (stocks) — or tokenomics, market cap, supply, on-chain data (crypto).</p></div>
+        <div class="step"><div class="step-n">03</div><div class="step-ico">📈</div><h3>Technical Analysis</h3><p>Support/resistance, trend, volume, MA/RSI indicators. Technicals help time your entry and exit.</p></div>
+        <div class="step"><div class="step-n">04</div><div class="step-ico">🌐</div><h3>Market Sentiment</h3><p>Fear &amp; Greed Index, regulation news, developer updates, and social media. Sentiment drives short-term prices.</p></div>
+        <div class="step"><div class="step-n">05</div><div class="step-ico">⚖️</div><h3>Risk Management</h3><p>Set position size, stop-loss, and profit target before entering. Never invest emergency funds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-lbl">Crypto vs Stocks</div>
+      <div class="sec-title">Different Methods, Same Principles</div>
+      <p class="sec-sub">Both require due diligence — but the tools and methods differ significantly.</p>
+      <div class="compare-grid">
+        <div class="cmp-card">
+          <h3>🪙 Crypto Research</h3>
+          <ul>
+            <li>Read the whitepaper &amp; roadmap</li>
+            <li>Check the team &amp; investors behind the project</li>
+            <li>Analyze tokenomics: supply, vesting, distribution</li>
+            <li>On-chain analysis: active wallets, TVL, transactions</li>
+            <li>Check smart contract audit (security)</li>
+            <li>Monitor GitHub developer activity</li>
+            <li>Follow ecosystem narratives (DeFi, L2, AI)</li>
+          </ul>
+          <div class="chips"><span class="chip">CoinMarketCap</span><span class="chip">DeFiLlama</span><span class="chip">Glassnode</span><span class="chip">Messari</span><span class="chip">Dune Analytics</span></div>
+        </div>
+        <div class="cmp-card">
+          <h3>📊 Stock Research</h3>
+          <ul>
+            <li>Read annual &amp; quarterly financial reports</li>
+            <li>Calculate valuation: P/E, P/B, EV/EBITDA</li>
+            <li>Analyze ROE, ROA, profit margin</li>
+            <li>Check debt: D/E ratio &amp; interest coverage</li>
+            <li>Understand the industry &amp; key competitors</li>
+            <li>Read public expose &amp; corporate actions</li>
+            <li>Monitor insider ownership changes</li>
+          </ul>
+          <div class="chips"><span class="chip">IDX.co.id</span><span class="chip">RTI Business</span><span class="chip">Stockbit</span><span class="chip">IDNFINANCIALS</span><span class="chip">TradingView</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL -->
+  <section class="sec alt" id="technical">
+    <div class="wrap">
+      <div class="sec-lbl">Technical Analysis — Deep Dive</div>
+      <div class="sec-title">Read the Chart Like a Pro</div>
+      <p class="sec-sub">Technical analysis studies price and volume patterns to forecast future movement.</p>
+      <div class="ltabs">
+        <button class="ltab on" onclick="showLT('trend',this)">Trend</button>
+        <button class="ltab" onclick="showLT('momentum',this)">Momentum</button>
+        <button class="ltab" onclick="showLT('volatility',this)">Volatility</button>
+        <button class="ltab" onclick="showLT('volume',this)">Volume</button>
+        <button class="ltab" onclick="showLT('patterns',this)">Chart Patterns</button>
+      </div>
+      <div class="ind-panel on" id="lt-trend">
+        <div class="ind-c"><h4>Moving Average (MA)<span class="itag">Trend</span></h4><p>Smooths price over N periods. MA50 tracks medium-term; MA200 long-term. Price above MA → bullish bias.</p><div class="srow"><div class="sig">Price &gt; MA50 → Buy signal</div><div class="sig r">Price &lt; MA200 → Bearish</div></div></div>
+        <div class="ind-c"><h4>EMA (Exponential MA)<span class="itag">Trend</span></h4><p>Gives more weight to recent prices — reacts faster than simple MA. EMA 9 &amp; EMA 21 crossover is a popular short-term signal.</p><div class="srow"><div class="sig">EMA9 crosses above EMA21 → Buy</div><div class="sig r">EMA9 crosses below EMA21 → Sell</div></div></div>
+        <div class="ind-c"><h4>MACD<span class="itag">Trend+Mom</span></h4><p>Measures the gap between EMA12 and EMA26. The histogram shows momentum strength. Signal line crossover triggers entries.</p><div class="srow"><div class="sig">MACD line crosses signal → Bullish</div><div class="sig r">Divergence → Trend weakening</div></div></div>
+        <div class="ind-c"><h4>Ichimoku Cloud<span class="itag">Trend</span></h4><p>All-in-one indicator: support/resistance, trend direction, and momentum. Price above the cloud = bullish; below = bearish.</p><div class="srow"><div class="sig">Price above green cloud → Strong uptrend</div><div class="sig r">Inside cloud → Consolidation</div></div></div>
+      </div>
+      <div class="ind-panel" id="lt-momentum">
+        <div class="ind-c"><h4>RSI<span class="itag">Momentum</span></h4><p>Oscillates 0–100. Most useful for spotting overbought/oversold conditions and divergences.</p><div class="srow"><div class="sig r">RSI &gt; 70 → Overbought, possible reversal</div><div class="sig">RSI &lt; 30 → Oversold, potential bounce</div><div class="sig">RSI 40–60 → Neutral zone</div></div></div>
+        <div class="ind-c"><h4>Stochastic<span class="itag">Momentum</span></h4><p>Compares closing price to its range over N periods. %K and %D crossover in extreme zones = reversal signal.</p><div class="srow"><div class="sig">%K crosses %D above 20 → Buy</div><div class="sig r">%K crosses %D below 80 → Sell</div></div></div>
+        <div class="ind-c"><h4>CCI<span class="itag">Momentum</span></h4><p>Measures deviation from average price. Values above +100 suggest strong upside momentum.</p><div class="srow"><div class="sig">CCI &gt; +100 → Momentum buy</div><div class="sig r">CCI &lt; -100 → Momentum sell</div></div></div>
+        <div class="ind-c"><h4>Divergence Analysis<span class="itag">Advanced</span></h4><p>When price makes new highs but RSI/MACD doesn't confirm — hidden weakness. Most reliable reversal signal.</p><div class="srow"><div class="sig r">Bearish divergence → Watch for reversal</div><div class="sig">Bullish divergence → Possible floor</div></div></div>
+      </div>
+      <div class="ind-panel" id="lt-volatility">
+        <div class="ind-c"><h4>Bollinger Bands<span class="itag">Volatility</span></h4><p>Three bands: middle MA ± 2 std deviations. Bands widen in high volatility. Touching outer band = potential reversal.</p><div class="srow"><div class="sig">Price touches lower band → Oversold</div><div class="sig r">Band squeeze → Breakout incoming</div></div></div>
+        <div class="ind-c"><h4>ATR<span class="itag">Volatility</span></h4><p>Measures average price range per candle. High ATR = volatile market. Use ATR × 1.5–2 to set stop-loss distance.</p><div class="srow"><div class="sig r">High ATR → Wider stop-loss needed</div><div class="sig">Low ATR → Tight range, watch for breakout</div></div></div>
+        <div class="ind-c"><h4>Support &amp; Resistance<span class="itag">Key Levels</span></h4><p>Price areas where buying/selling pressure historically concentrated. More tests = stronger level.</p><div class="srow"><div class="sig">Bounce off strong support → Entry zone</div><div class="sig r">Rejection at resistance → Exit zone</div></div></div>
+        <div class="ind-c"><h4>Fibonacci Retracement<span class="itag">Key Levels</span></h4><p>Key levels: 23.6%, 38.2%, 50%, 61.8%. After a strong move, price often pulls back to these levels.</p><div class="srow"><div class="sig">Bounce at 61.8% retracement → Strong support</div><div class="sig r">Break below 78.6% → Trend may reverse</div></div></div>
+      </div>
+      <div class="ind-panel" id="lt-volume">
+        <div class="ind-c"><h4>Volume Bars<span class="itag">Volume</span></h4><p>Raw volume confirms price moves. A price breakout on high volume is more reliable than on low volume.</p><div class="srow"><div class="sig">Price up + High volume → Strong breakout</div><div class="sig r">Price up + Low volume → Weak move, caution</div></div></div>
+        <div class="ind-c"><h4>OBV<span class="itag">Volume</span></h4><p>Cumulative total of volume on up vs down days. Rising OBV during consolidation = institutional accumulation.</p><div class="srow"><div class="sig">OBV rising while price flat → Accumulation</div><div class="sig r">OBV falling while price holds → Distribution</div></div></div>
+        <div class="ind-c"><h4>VWAP<span class="itag">Intraday</span></h4><p>Volume-Weighted Average Price. Institutions use it as a benchmark. Price above VWAP = bullish intraday bias.</p><div class="srow"><div class="sig">Price reclaims VWAP → Momentum shift</div><div class="sig r">Price rejected at VWAP → Resistance holds</div></div></div>
+        <div class="ind-c"><h4>Volume Profile<span class="itag">Advanced</span></h4><p>Shows volume traded at each price level. High-volume nodes = strong support/resistance. Low-volume = fast move zones.</p><div class="srow"><div class="sig">High-volume node → Magnetic price area</div><div class="sig">Low-volume zone → Price gaps quickly</div></div></div>
+      </div>
+      <div class="ind-panel" id="lt-patterns">
+        <div class="pat-grid" style="grid-column:1/-1">
+          <div class="pat-c"><h4>Head &amp; Shoulders</h4><div class="pat-d bear">Bearish Reversal</div><p>Three peaks — middle is highest. Neckline break signals reversal from bull to bear.</p></div>
+          <div class="pat-c"><h4>Inverse H&amp;S</h4><div class="pat-d bull">Bullish Reversal</div><p>Three troughs — middle lowest. Neckline break = reversal bear to bull.</p></div>
+          <div class="pat-c"><h4>Double Top</h4><div class="pat-d bear">Bearish Reversal</div><p>Two peaks at same level. Sellers defended resistance twice — potential downside.</p></div>
+          <div class="pat-c"><h4>Double Bottom</h4><div class="pat-d bull">Bullish Reversal</div><p>Two troughs at same level. Buyers absorbed selling twice — potential upside.</p></div>
+          <div class="pat-c"><h4>Ascending Triangle</h4><div class="pat-d bull">Bullish Continuation</div><p>Flat resistance + rising support. Buyers getting more aggressive.</p></div>
+          <div class="pat-c"><h4>Cup &amp; Handle</h4><div class="pat-d bull">Bullish Continuation</div><p>Rounded base + small pullback. Classic accumulation before big breakout.</p></div>
+          <div class="pat-c"><h4>Bearish Flag</h4><div class="pat-d bear">Bearish Continuation</div><p>Sharp drop + small upward channel. Consolidation before sellers resume.</p></div>
+          <div class="pat-c"><h4>Falling Wedge</h4><div class="pat-d neut">Potential Reversal</div><p>Converging downward trendlines with decreasing volume. Often bullish reversal.</p></div>
+        </div>
+        <div class="protip" style="grid-column:1/-1"><strong>Pro tip:</strong> Always wait for a confirmed candle close above/below the key level before acting on a pattern. Many patterns fail — combine with volume and an indicator for confirmation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOTLIGHT -->
+  <section class="sec" id="spotlight">
+    <div class="wrap">
+      <div class="sec-lbl">Asset Spotlight</div>
+      <div class="sec-title">Watchlist Worth Researching</div>
+      <p class="sec-sub">A quick-look fundamental snapshot on 4 assets. Not financial advice — always do your own research.</p>
+      <div class="spot-grid">
+        <div class="spot-c">
+          <div class="spot-top"><div><div class="spot-sym">BTC</div><div class="spot-nm">Bitcoin</div></div><span class="spot-badge sp-cr">Crypto</span></div>
+          <div class="spot-tag">Digital gold narrative</div>
+          <div class="spot-stats">
+            <div class="spot-stat"><div class="spot-sl">Market Cap</div><div class="spot-sv">~$1.6T</div></div>
+            <div class="spot-stat"><div class="spot-sl">Max Supply</div><div class="spot-sv">21M BTC</div></div>
+            <div class="spot-stat"><div class="spot-sl">Dominance</div><div class="spot-sv">~54%</div></div>
+            <div class="spot-stat"><div class="spot-sl">Next Halving</div><div class="spot-sv">~2028</div></div>
+          </div>
+          <p class="spot-note">Strong long-term store-of-value thesis. Watch macro rates &amp; ETF inflows as key price drivers.</p>
+        </div>
+        <div class="spot-c">
+          <div class="spot-top"><div><div class="spot-sym">ETH</div><div class="spot-nm">Ethereum</div></div><span class="spot-badge sp-cr">Crypto</span></div>
+          <div class="spot-tag">Programmable money layer</div>
+          <div class="spot-stats">
+            <div class="spot-stat"><div class="spot-sl">Total TVL</div><div class="spot-sv">~$45B</div></div>
+            <div class="spot-stat"><div class="spot-sl">Staking APR</div><div class="spot-sv">~3.5%</div></div>
+            <div class="spot-stat"><div class="spot-sl">ETH/BTC</div><div class="spot-sv">~0.022</div></div>
+            <div class="spot-stat"><div class="spot-sl">L2 Growth</div><div class="spot-sv">Strong</div></div>
+          </div>
+          <p class="spot-note">L2 growth healthy but ETH/BTC ratio at multi-year lows. Watch for ratio recovery as a momentum signal.</p>
+        </div>
+        <div class="spot-c">
+          <div class="spot-top"><div><div class="spot-sym">BBCA</div><div class="spot-nm">Bank Central Asia</div></div><span class="spot-badge sp-st">IDX Stock</span></div>
+          <div class="spot-tag">Indonesia's premier private bank</div>
+          <div class="spot-stats">
+            <div class="spot-stat"><div class="spot-sl">P/E Ratio</div><div class="spot-sv">~24x</div></div>
+            <div class="spot-stat"><div class="spot-sl">ROE</div><div class="spot-sv">~22%</div></div>
+            <div class="spot-stat"><div class="spot-sl">Div. Yield</div><div class="spot-sv">~2.5%</div></div>
+            <div class="spot-stat"><div class="spot-sl">NPL Ratio</div><div class="spot-sv">&lt;2% ✓</div></div>
+          </div>
+          <p class="spot-note">Premium valuation justified by best-in-class ROE. Good long-term hold for IDX exposure.</p>
+        </div>
+        <div class="spot-c">
+          <div class="spot-top"><div><div class="spot-sym">TLKM</div><div class="spot-nm">Telkom Indonesia</div></div><span class="spot-badge sp-st">IDX Stock</span></div>
+          <div class="spot-tag">High yield, watching re-rating</div>
+          <div class="spot-stats">
+            <div class="spot-stat"><div class="spot-sl">P/E Ratio</div><div class="spot-sv">~12x</div></div>
+            <div class="spot-stat"><div class="spot-sl">Div. Yield</div><div class="spot-sv">5–6%</div></div>
+            <div class="spot-stat"><div class="spot-sl">Revenue</div><div class="spot-sv">Slowing</div></div>
+            <div class="spot-stat"><div class="spot-sl">Data Center</div><div class="spot-sv">In progress</div></div>
+          </div>
+          <p class="spot-note">Cheap on valuation and high yield. Watch data center &amp; digital business for re-rating catalyst.</p>
+        </div>
+      </div>
+      <div class="disclaimer"><strong>⚠ Disclaimer:</strong> The information above is for educational purposes only and is based on publicly available data. It is not financial advice. Always do your own research, consult a licensed financial advisor, and never invest more than you can afford to lose.</div>
+    </div>
+  </section>
+
+  <!-- PRICING (landing) -->
+  <section class="sec alt" id="pricing">
+    <div class="wrap">
+      <div class="sec-lbl">Research Pro Access</div>
+      <div class="sec-title">Upgrade Your Research Game</div>
+      <p class="sec-sub">Akses semua fitur analisis, watchlist premium, dan sinyal harian</p>
+      <div class="plan-toggle">
+        <span>Bulanan</span>
+        <label class="tgl"><input type="checkbox" id="billingTgl" onchange="switchBilling()"><span class="tgl-t"></span></label>
+        <span>Tahunan <span class="save-b">Hemat 60%</span></span>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">Rp 0 <small>/ bulan</small></div>
+          <div class="plan-orig">&nbsp;</div>
+          <ul class="plan-feats">
+            <li>Dashboard market dasar</li><li>Research framework 5 steps</li><li>Technical guide lengkap</li>
+            <li class="no">Top 100 crypto real-time</li><li class="no">Saham IDX real-time</li><li class="no">Sinyal harian</li><li class="no">Watchlist &amp; alert</li>
+          </ul>
+          <button class="plan-btn">Mulai Gratis</button>
+        </div>
+        <div class="plan ft">
+          <div class="plan-pop">PALING POPULER</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price" id="lp-price">Rp 42.150 <small>/ bulan</small></div>
+          <div class="plan-orig" id="lp-orig">Normal Rp 84.300 — hemat 50%</div>
+          <ul class="plan-feats">
+            <li>Semua fitur Free</li><li>Top 100 crypto real-time</li><li>Saham IDX real-time</li>
+            <li>Sinyal entry &amp; exit harian</li><li>Heatmap premium</li><li>Watchlist &amp; price alert</li>
+            <li>Discord eksklusif</li><li>Batalkan kapan saja</li>
+          </ul>
+          <button class="plan-btn p" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Berlangganan Sekarang ↓</button>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Lifetime</div>
+          <div class="plan-price">Rp 799.000</div>
+          <div class="plan-orig">Bayar sekali, akses selamanya</div>
+          <ul class="plan-feats">
+            <li>Semua fitur Pro</li><li>Akses seumur hidup</li><li>Update selamanya</li>
+            <li>Priority support</li><li>Early access fitur baru</li><li>PDF research template</li>
+            <li>Video walkthrough eksklusif</li><li>1-on-1 session 30 menit</li>
+          </ul>
+          <button class="plan-btn" onclick="document.getElementById('checkout-anchor').scrollIntoView({behavior:'smooth'})">Beli Lifetime</button>
+        </div>
+      </div>
+      <div id="checkout-anchor"></div>
+      <div class="co-wrap">
+        <div class="co-grid">
+          <div class="co-l">
+            <div style="font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff">Ringkasan Pembayaran</div>
+            <div class="co-big" id="lco-big">Rp 42.150 <small style="font-size:13px;font-weight:400;color:var(--mu)">/ bulan</small></div>
+            <div class="promo-tag">🏷 Promo: 50% off 2 bulan pertama</div>
+            <div class="co-rows">
+              <div class="co-row"><span>Subtotal</span><span id="lco-sub">Rp 84.300</span></div>
+              <div class="co-row"><span>Diskon promo</span><span style="color:var(--gr)" id="lco-disc">−Rp 42.150</span></div>
+              <div class="co-row"><span>Pajak (PPN)</span><span>Rp 0</span></div>
+              <div class="co-row tot"><span>Total hari ini</span><span id="lco-tot">Rp 42.150</span></div>
+            </div>
+            <div class="co-feats">
+              <div class="co-feat">Technical analysis semua indikator</div>
+              <div class="co-feat">Sinyal harian crypto &amp; saham IDX</div>
+              <div class="co-feat">Watchlist &amp; price alert</div>
+              <div class="co-feat">Komunitas Discord eksklusif</div>
+              <div class="co-feat">Batalkan kapan saja, tanpa biaya</div>
+            </div>
+          </div>
+          <div class="co-r">
+            <div style="font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff;margin-bottom:16px">Bayar dengan Kartu</div>
+            <label class="fl">Email</label>
+            <input class="fi" type="email" placeholder="email@contoh.com" id="lpe" autocomplete="email">
+            <label class="fl">Informasi Kartu</label>
+            <div class="cbox">
+              <div class="cr1"><input type="text" placeholder="1234 1234 1234 1234" maxlength="19" id="lpcn" oninput="fc(this)" inputmode="numeric"><span style="font-size:18px">💳</span></div>
+              <div class="cr2">
+                <input type="text" placeholder="MM / YY" maxlength="7" oninput="fe(this)" inputmode="numeric">
+                <input type="text" placeholder="CVC" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" inputmode="numeric">
+              </div>
+            </div>
+            <label class="fl">Nama di Kartu</label>
+            <input class="fi" type="text" placeholder="Nama lengkap">
+            <label class="fl">Negara</label>
+            <select class="fsel"><option>Indonesia</option><option>Singapore</option><option>Malaysia</option><option>United States</option></select>
+            <button class="pay-btn" onclick="pay('lpe','lpcn')">BERLANGGANAN SEKARANG — <span id="lco-btn">Rp 42.150</span></button>
+            <div class="secure">🔒 Diamankan SSL · Midtrans / Stripe</div>
+            <div class="devnote"><strong>Dev Note:</strong> Ganti fungsi <code>pay()</code> dengan <code>window.snap.pay('TOKEN')</code> (Midtrans) atau <code>stripe.redirectToCheckout()</code> untuk pembayaran nyata.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h2>Want a Deep-Dive on a Specific Asset?</h2>
+    <p>Use the tools and frameworks above — and good luck out there.</p>
+    <div class="hero-btns">
+      <button class="btn-g" onclick="gp('dashboard')">🚀 Buka Market Dashboard</button>
+      <button class="btn-o" onclick="document.getElementById('technical').scrollIntoView({behavior:'smooth'})">View Technicals</button>
+    </div>
+  </div>
+  <footer>© 2026 ResearchPro · Dibuat untuk investor Indonesia · Bukan merupakan saran keuangan</footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: DASHBOARD
+═══════════════════════════════════════ -->
+<div class="pg" id="pg-dashboard">
+  <div class="awrap">
+    <div class="sg c4" style="margin-bottom:12px">
+      <div class="sb"><div class="sl">Market Cap</div><div class="sv" id="g-mc">—</div><div class="sc" id="g-mc-c">—</div></div>
+      <div class="sb"><div class="sl">Volume 24h</div><div class="sv" id="g-vl">—</div><div class="sc pos">Global</div></div>
+      <div class="sb"><div class="sl">BTC Dom.</div><div class="sv" id="g-bt">—</div><div class="sc pos">Dominance</div></div>
+      <div class="sb"><div class="sl">Fear &amp; Greed</div><div class="sv" id="g-fg">—</div><div class="sc" id="g-fgl">—</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="min-width:0">
+        <div class="ash"><h3>Top Crypto</h3><span>live · 30s</span></div>
+        <div class="card">
+          <div class="ch"><div><div class="ct">Cryptocurrency</div><div class="cs2">By market cap</div></div><button class="rbtn" onclick="loadCrypto()">↻</button></div>
+          <div class="tw"><table><thead><tr><th>#</th><th>Nama</th><th>Harga</th><th>24h</th><th>7d</th></tr></thead><tbody id="tD"><tr><td colspan="5" class="empty">Memuat...</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <div style="min-width:0">
+        <div class="ash"><h3>Fear &amp; Greed</h3></div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="fgrow">
+            <div class="fgc" id="fgc"><div class="fgn" id="fgn">—</div><div class="fgl" id="fgl">—</div></div>
+            <div class="fgh">
+              <div class="fghr"><span>Kemarin</span><span id="fgy">—</span></div>
+              <div class="fghr"><span>Minggu lalu</span><span id="fgw">—</span></div>
+              <div class="fghr"><span>Bulan lalu</span><span id="fgm">—</span></div>
+              <div style="font-size:10px;color:var(--mu2);margin-top:4px">alternative.me</div>
+            </div>
+          </div>
+        </div>
+        <div class="ash"><h3>Signal &amp; Alerts</h3><span id="alts">—</span></div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="alist" id="alist"><div class="ai"><div class="adot a"></div><div class="at">Memuat sinyal...</div></div></div>
+        </div>
+        <div class="ash"><h3>Saham IDX Mini</h3><span>auto 5s</span></div>
+        <div class="card">
+          <div class="ch"><div class="ct">Top IDX</div><button class="rbtn" onclick="tickIDX();renderIDX()">↻</button></div>
+          <div class="tw"><table><thead><tr><th>Kode</th><th>Harga</th><th>Chg%</th><th>Vol</th></tr></thead><tbody id="tM"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: CRYPTO ═══ -->
+<div class="pg" id="pg-crypto">
+  <div class="awrap">
+    <div class="sg c3" style="margin-bottom:12px">
+      <div class="sb"><div class="sl">Naik 24h</div><div class="sv pos" id="cu">—</div></div>
+      <div class="sb"><div class="sl">Turun 24h</div><div class="sv neg" id="cd">—</div></div>
+      <div class="sb"><div class="sl">Top Gainer</div><div class="sv pos" id="cg">—</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ct">Top 100 Cryptocurrency</div><div class="cs2" id="csub">CoinGecko · auto 30s</div></div><button class="rbtn" onclick="loadCryptoFull()">↻ Refresh</button></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Nama</th><th>Harga</th><th>1h</th><th>24h</th><th>7d</th><th>Mkt Cap</th><th>Volume 24h</th></tr></thead><tbody id="tC"><tr><td colspan="8" class="empty">Memuat data...</td></tr></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: SAHAM ═══ -->
+<div class="pg" id="pg-saham">
+  <div class="awrap">
+    <div class="sg c4" style="margin-bottom:12px">
+      <div class="sb"><div class="sl">IHSG</div><div class="sv" id="iv">7.245</div><div class="sc pos" id="ic">+0.42%</div></div>
+      <div class="sb"><div class="sl">LQ45</div><div class="sv">985</div><div class="sc pos">+0.31%</div></div>
+      <div class="sb"><div class="sl">IDX30</div><div class="sv">512</div><div class="sc neg">-0.12%</div></div>
+      <div class="sb"><div class="sl">Transaksi</div><div class="sv">9.2T</div><div class="sc pos">Rp</div></div>
+    </div>
+    <div class="atabs" id="stabs">
+      <button class="atab on" onclick="fSec('all',this)">Semua</button>
+      <button class="atab" onclick="fSec('perbankan',this)">Perbankan</button>
+      <button class="atab" onclick="fSec('teknologi',this)">Teknologi</button>
+      <button class="atab" onclick="fSec('energi',this)">Energi</button>
+      <button class="atab" onclick="fSec('konsumer',this)">Konsumer</button>
+      <button class="atab" onclick="fSec('properti',this)">Properti</button>
+      <button class="atab" onclick="fSec('telko',this)">Telkom</button>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ct">Daftar Saham IDX</div><div class="cs2">Simulasi · auto 5s</div></div><button class="rbtn" onclick="tickIDX();renderIDX()">↻</button></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Kode</th><th>Harga (Rp)</th><th>Chg%</th><th>Vol</th><th>P/E</th><th>Sektor</th></tr></thead><tbody id="tI"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: HEATMAP ═══ -->
+<div class="pg" id="pg-heatmap">
+  <div class="awrap">
+    <div class="ash"><h3>Crypto Heatmap</h3><span>24h change · ukuran = mkt cap</span></div>
+    <div style="font-size:10px;color:var(--mu);margin-bottom:10px;display:flex;gap:12px">
+      <span style="color:var(--gr)">■ Naik</span><span style="color:var(--rd)">■ Turun</span><span>Warna lebih gelap = perubahan lebih besar</span>
+    </div>
+    <div class="card" style="padding:12px;margin-bottom:14px"><div class="hmap" id="hmC"><div class="empty">Buka Dashboard terlebih dahulu</div></div></div>
+    <div class="ash"><h3>IDX Heatmap</h3><span>24h saham Indonesia</span></div>
+    <div class="card" style="padding:12px"><div class="hmap" id="hmI"></div></div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: TECHNICAL (APP) ═══ -->
+<div class="pg" id="pg-technical">
+  <div class="awrap">
+    <div class="atabs" id="itabs">
+      <button class="atab on" onclick="showAT('trend',this)">Trend</button>
+      <button class="atab" onclick="showAT('momentum',this)">Momentum</button>
+      <button class="atab" onclick="showAT('volatility',this)">Volatility</button>
+      <button class="atab" onclick="showAT('volume',this)">Volume</button>
+      <button class="atab" onclick="showAT('patterns',this)">Patterns</button>
+    </div>
+    <div id="at-trend"><div class="igrid">
+      <div class="ic2"><div class="in2">Moving Average (MA)<span class="itag">Trend</span></div><div class="id3">Menghaluskan harga selama N periode. MA50 = medium-term, MA200 = long-term. Harga di atas MA = bullish bias.</div><div class="srow"><div class="sig">Price &gt; MA50 → Buy signal</div><div class="sig r">Price &lt; MA200 → Bearish</div></div></div>
+      <div class="ic2"><div class="in2">EMA<span class="itag">Trend</span></div><div class="id3">Lebih responsif dari MA biasa. Crossover EMA9 &amp; EMA21 adalah sinyal short-term populer di crypto dan saham.</div><div class="srow"><div class="sig">EMA9 crosses above EMA21 → Buy</div><div class="sig r">EMA9 crosses below EMA21 → Sell</div></div></div>
+      <div class="ic2"><div class="in2">MACD<span class="itag">Trend+Mom</span></div><div class="id3">Selisih EMA12 dan EMA26. Histogram = kekuatan momentum. Signal line crossover = entry trigger terpercaya.</div><div class="srow"><div class="sig">MACD crosses signal → Bullish</div><div class="sig r">Divergence → Trend melemah</div></div></div>
+      <div class="ic2"><div class="in2">Ichimoku Cloud<span class="itag">Trend</span></div><div class="id3">All-in-one: support/resistance, arah trend, momentum sekaligus. Di atas cloud = bullish; di bawah = bearish.</div><div class="srow"><div class="sig">Above green cloud → Strong uptrend</div><div class="sig r">Inside cloud → Konsolidasi</div></div></div>
+      <div class="ic2"><div class="in2">Supertrend<span class="itag">Trend</span></div><div class="id3">Berbasis ATR, menampilkan garis support/resistance dinamis. Flip warna = sinyal entry/exit yang jelas.</div><div class="srow"><div class="sig">Flip hijau → Buy signal</div><div class="sig r">Flip merah → Sell signal</div></div></div>
+      <div class="ic2"><div class="in2">Parabolic SAR<span class="itag">Trend</span></div><div class="id3">Titik di atas/bawah harga menunjukkan arah trend. Berguna untuk trailing stop dan deteksi pembalikan.</div><div class="srow"><div class="sig">Dots below price → Bullish</div><div class="sig r">Dots above price → Bearish</div></div></div>
+    </div></div>
+    <div id="at-momentum" style="display:none"><div class="igrid">
+      <div class="ic2"><div class="in2">RSI<span class="itag">Momentum</span></div><div class="id3">Oscillator 0–100. Paling berguna untuk kondisi overbought/oversold dan divergensi harga vs indikator.</div><div class="srow"><div class="sig r">RSI &gt; 70 → Overbought</div><div class="sig">RSI &lt; 30 → Oversold bounce</div><div class="sig">RSI 40–60 → Neutral zone</div></div></div>
+      <div class="ic2"><div class="in2">Stochastic<span class="itag">Momentum</span></div><div class="id3">Membandingkan close dengan range N periode. Crossover %K dan %D = sinyal reversal di zona ekstrem.</div><div class="srow"><div class="sig">%K above %D, above 20 → Buy</div><div class="sig r">%K below %D, below 80 → Sell</div></div></div>
+      <div class="ic2"><div class="in2">CCI<span class="itag">Momentum</span></div><div class="id3">Mengukur deviasi dari harga rata-rata. Di atas +100 = momentum naik kuat; di bawah -100 = turun kuat.</div><div class="srow"><div class="sig">CCI &gt; +100 → Momentum buy</div><div class="sig r">CCI &lt; -100 → Momentum sell</div></div></div>
+      <div class="ic2"><div class="in2">Divergensi<span class="itag">Advanced</span></div><div class="id3">Harga new high tapi RSI/MACD tidak konfirmasi = kelemahan tersembunyi. Sinyal reversal paling andal.</div><div class="srow"><div class="sig r">Bearish divergence → Watch reversal</div><div class="sig">Bullish divergence → Possible floor</div></div></div>
+      <div class="ic2"><div class="in2">Williams %R<span class="itag">Momentum</span></div><div class="id3">Mirip Stochastic tapi inverted. -20 ke 0 = overbought; -80 ke -100 = oversold. Cocok swing trading.</div><div class="srow"><div class="sig">%R &lt; -80 → Oversold bounce</div><div class="sig r">%R &gt; -20 → Overbought warning</div></div></div>
+      <div class="ic2"><div class="in2">MFI<span class="itag">Vol+Mom</span></div><div class="id3">RSI yang menggabungkan volume. Lebih akurat untuk identifikasi pembalikan berbasis institutional money flow.</div><div class="srow"><div class="sig r">MFI &gt; 80 → Overbought + vol</div><div class="sig">MFI &lt; 20 → Oversold + low vol</div></div></div>
+    </div></div>
+    <div id="at-volatility" style="display:none"><div class="igrid">
+      <div class="ic2"><div class="in2">Bollinger Bands<span class="itag">Volatility</span></div><div class="id3">Tiga band: MA tengah ± 2 standar deviasi. Band melebar = volatilitas tinggi. Menyentuh band luar = potensi reversal.</div><div class="srow"><div class="sig">Touches lower band → Oversold</div><div class="sig r">Band squeeze → Breakout incoming</div></div></div>
+      <div class="ic2"><div class="in2">ATR<span class="itag">Volatility</span></div><div class="id3">Rata-rata range harga per candle. ATR tinggi = volatile. Gunakan ATR × 1.5–2 untuk menentukan stop-loss.</div><div class="srow"><div class="sig r">High ATR → Wider stop-loss</div><div class="sig">Low ATR → Watch for breakout</div></div></div>
+      <div class="ic2"><div class="in2">Keltner Channel<span class="itag">Volatility</span></div><div class="id3">Mirip Bollinger tapi pakai ATR. Lebih halus dan cocok untuk trend-following, mengurangi false signal.</div><div class="srow"><div class="sig">Above upper channel → Strong momentum</div><div class="sig r">Below lower channel → Breakdown</div></div></div>
+      <div class="ic2"><div class="in2">Fibonacci<span class="itag">Key Levels</span></div><div class="id3">Level 23.6%, 38.2%, 50%, 61.8%. Setelah gerakan kuat, harga sering pullback ke level ini sebelum lanjut trend.</div><div class="srow"><div class="sig">Bounce at 61.8% → Strong support</div><div class="sig r">Break below 78.6% → Trend reversal</div></div></div>
+    </div></div>
+    <div id="at-volume" style="display:none"><div class="igrid">
+      <div class="ic2"><div class="in2">Volume Bars<span class="itag">Volume</span></div><div class="id3">Volume mengkonfirmasi pergerakan harga. Breakout dengan volume tinggi lebih valid dari low volume. Wajib dicek.</div><div class="srow"><div class="sig">Price up + High vol → Strong breakout</div><div class="sig r">Price up + Low vol → Weak move</div></div></div>
+      <div class="ic2"><div class="in2">OBV<span class="itag">Volume</span></div><div class="id3">Kumulatif volume naik vs turun. OBV naik saat konsolidasi = akumulasi institusional sebelum breakout besar.</div><div class="srow"><div class="sig">OBV rising flat price → Accumulation</div><div class="sig r">OBV falling held price → Distribution</div></div></div>
+      <div class="ic2"><div class="in2">VWAP<span class="itag">Intraday</span></div><div class="id3">Harga rata-rata berbobot volume. Benchmark institusi. Di atas VWAP = bullish intraday bias; di bawah = bearish.</div><div class="srow"><div class="sig">Reclaims VWAP → Momentum shift</div><div class="sig r">Rejected at VWAP → Resistance holds</div></div></div>
+      <div class="ic2"><div class="in2">Volume Profile<span class="itag">Advanced</span></div><div class="id3">Volume di setiap level harga. Node volume tinggi = support/resistance kuat. Node rendah = harga bergerak cepat.</div><div class="srow"><div class="sig">High-vol node → Magnetic area</div><div class="sig">Low-vol zone → Price gaps fast</div></div></div>
+    </div></div>
+    <div id="at-patterns" style="display:none">
+      <div class="pgrid2">
+        <div class="pc2"><div class="pn2">Head &amp; Shoulders</div><div class="pat-d bear">Bearish Reversal</div><div class="pt">Tiga puncak, tengah tertinggi. Neckline break = reversal bull ke bear.</div></div>
+        <div class="pc2"><div class="pn2">Inverse H&amp;S</div><div class="pat-d bull">Bullish Reversal</div><div class="pt">Tiga lembah, tengah terendah. Neckline break = reversal bear ke bull.</div></div>
+        <div class="pc2"><div class="pn2">Double Top</div><div class="pat-d bear">Bearish Reversal</div><div class="pt">Dua puncak di level sama. Seller pertahankan resistance dua kali.</div></div>
+        <div class="pc2"><div class="pn2">Double Bottom</div><div class="pat-d bull">Bullish Reversal</div><div class="pt">Dua lembah di level sama. Buyer serap tekanan dua kali.</div></div>
+        <div class="pc2"><div class="pn2">Ascending Triangle</div><div class="pat-d bull">Bullish Cont.</div><div class="pt">Resistance datar + support naik. Buyer makin agresif.</div></div>
+        <div class="pc2"><div class="pn2">Cup &amp; Handle</div><div class="pat-d bull">Bullish Cont.</div><div class="pt">Base bulat + koreksi kecil. Akumulasi klasik sebelum breakout besar.</div></div>
+        <div class="pc2"><div class="pn2">Bearish Flag</div><div class="pat-d bear">Bearish Cont.</div><div class="pt">Drop tajam + channel naik kecil. Konsolidasi sebelum seller lanjut.</div></div>
+        <div class="pc2"><div class="pn2">Falling Wedge</div><div class="pat-d neut">Pot. Reversal</div><div class="pt">Dua trendline menyempit ke bawah. Sering reversal bullish saat breakout.</div></div>
+        <div class="pc2"><div class="pn2">Bull Flag</div><div class="pat-d bull">Bullish Cont.</div><div class="pt">Rally kuat + konsolidasi kecil. Continuation pattern paling umum.</div></div>
+      </div>
+      <div class="ptip"><strong>Pro tip:</strong> Selalu tunggu konfirmasi candle close di atas/bawah level kunci. Banyak pattern gagal — gabungkan dengan volume dan indikator untuk konfirmasi yang lebih andal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: PRICING (APP) ═══ -->
+<div class="pg app-pricing" id="pg-pricing">
+  <div class="awrap">
+    <div class="plan-toggle" style="margin-top:6px">
+      <span>Bulanan</span>
+      <label class="tgl"><input type="checkbox" id="billingTgl2" onchange="switchBilling2()"><span class="tgl-t"></span></label>
+      <span>Tahunan <span class="save-b">Hemat 60%</span></span>
+    </div>
+    <div class="plans">
+      <div class="plan"><div class="plan-name">Free</div><div class="plan-price">Rp 0 <small>/ bulan</small></div><div class="plan-orig">&nbsp;</div>
+        <ul class="plan-feats"><li>Dashboard market dasar</li><li>Research framework</li><li>Technical guide lengkap</li><li class="no">Top 100 crypto</li><li class="no">Saham IDX real-time</li><li class="no">Sinyal harian</li><li class="no">Watchlist &amp; alert</li></ul>
+        <button class="plan-btn">Pakai Gratis</button></div>
+      <div class="plan ft"><div class="plan-pop">PALING POPULER</div><div class="plan-name">Pro</div>
+        <div class="plan-price" id="ap-price">Rp 42.150 <small>/ bulan</small></div>
+        <div class="plan-orig" id="ap-orig">Normal Rp 84.300 — hemat 50%</div>
+        <ul class="plan-feats"><li>Semua fitur Free</li><li>Top 100 crypto real-time</li><li>Saham IDX real-time</li><li>Sinyal entry &amp; exit harian</li><li>Heatmap premium</li><li>Watchlist &amp; price alert</li><li>Discord eksklusif</li><li>Batalkan kapan saja</li></ul>
+        <button class="plan-btn p" onclick="document.getElementById('ap-anchor').scrollIntoView({behavior:'smooth'})">Berlangganan ↓</button></div>
+      <div class="plan"><div class="plan-name">Lifetime</div><div class="plan-price">Rp 799.000</div><div class="plan-orig">Bayar sekali, akses selamanya</div>
+        <ul class="plan-feats"><li>Semua fitur Pro</li><li>Akses seumur hidup</li><li>Update selamanya</li><li>Priority support</li><li>Early access fitur baru</li><li>PDF research template</li><li>Video walkthrough eksklusif</li><li>1-on-1 session 30 menit</li></ul>
+        <button class="plan-btn" onclick="document.getElementById('ap-anchor').scrollIntoView({behavior:'smooth'})">Beli Lifetime</button></div>
+    </div>
+    <div id="ap-anchor"></div>
+    <div class="co-wrap">
+      <div class="co-grid">
+        <div class="co-l">
+          <div style="font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff">Ringkasan Pembayaran</div>
+          <div class="co-big" id="ap-big">Rp 42.150 <small style="font-size:13px;font-weight:400;color:var(--mu)">/ bulan</small></div>
+          <div class="promo-tag">🏷 Promo: 50% off 2 bulan pertama</div>
+          <div class="co-rows">
+            <div class="co-row"><span>Subtotal</span><span id="ap-sub">Rp 84.300</span></div>
+            <div class="co-row"><span>Diskon promo</span><span style="color:var(--gr)" id="ap-disc">−Rp 42.150</span></div>
+            <div class="co-row"><span>Pajak (PPN)</span><span>Rp 0</span></div>
+            <div class="co-row tot"><span>Total hari ini</span><span id="ap-tot">Rp 42.150</span></div>
+          </div>
+          <div class="co-feats">
+            <div class="co-feat">Technical analysis semua indikator</div>
+            <div class="co-feat">Sinyal harian crypto &amp; saham IDX</div>
+            <div class="co-feat">Watchlist &amp; price alert</div>
+            <div class="co-feat">Komunitas Discord eksklusif</div>
+            <div class="co-feat">Batalkan kapan saja</div>
+          </div>
+        </div>
+        <div class="co-r">
+          <div style="font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff;margin-bottom:16px">Bayar dengan Kartu</div>
+          <label class="fl">Email</label>
+          <input class="fi" type="email" placeholder="email@contoh.com" id="ape" autocomplete="email">
+          <label class="fl">Informasi Kartu</label>
+          <div class="cbox">
+            <div class="cr1"><input type="text" placeholder="1234 1234 1234 1234" maxlength="19" id="apcn" oninput="fc(this)" inputmode="numeric"><span style="font-size:18px">💳</span></div>
+            <div class="cr2"><input type="text" placeholder="MM / YY" maxlength="7" oninput="fe(this)" inputmode="numeric"><input type="text" placeholder="CVC" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" inputmode="numeric"></div>
+          </div>
+          <label class="fl">Nama di Kartu</label>
+          <input class="fi" type="text" placeholder="Nama lengkap">
+          <label class="fl">Negara</label>
+          <select class="fsel"><option>Indonesia</option><option>Singapore</option><option>Malaysia</option><option>United States</option></select>
+          <button class="pay-btn" onclick="pay('ape','apcn')">BERLANGGANAN — <span id="ap-btn">Rp 42.150</span></button>
+          <div class="secure">🔒 Diamankan SSL · Midtrans / Stripe</div>
+          <div class="devnote"><strong>Dev Note:</strong> Ganti fungsi <code>pay()</code> dengan <code>window.snap.pay('TOKEN')</code> (Midtrans) untuk pembayaran nyata.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bnav">
+  <button class="bnb on" id="bn-home" onclick="gp('home')"><span class="bni">🏠</span>Home</button>
+  <button class="bnb" id="bn-dashboard" onclick="gp('dashboard')"><span class="bni">📊</span>Dash</button>
+  <button class="bnb" id="bn-crypto" onclick="gp('crypto')"><span class="bni">₿</span>Crypto</button>
+  <button class="bnb" id="bn-saham" onclick="gp('saham')"><span class="bni">🏦</span>Saham</button>
+  <button class="bnb" id="bn-heatmap" onclick="gp('heatmap')"><span class="bni">🗺</span>Heat</button>
+  <button class="bnb" id="bn-technical" onclick="gp('technical')"><span class="bni">📈</span>Tech</button>
+  <button class="bnb" id="bn-pricing" onclick="gp('pricing')"><span class="bni">⭐</span>Pro</button>
+</nav>
+
+<script>
+// ═══ NAVIGATION ═══
+function gp(n) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.bnb').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.nd-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('pg-' + n).classList.add('on');
+  document.getElementById('bn-' + n).classList.add('on');
+  document.getElementById('nd-' + n).classList.add('on');
+  document.body.className = n === 'home' ? '' : 'is-app';
+  window.scrollTo(0, 0);
+  if (n === 'crypto') loadCryptoFull();
+  if (n === 'heatmap') buildHm();
+}
+
+// ═══ LANDING TECHNICAL TABS ═══
+function showLT(n, btn) {
+  document.querySelectorAll('.ind-panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ltab').forEach(b => b.classList.remove('on'));
+  document.getElementById('lt-' + n).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ═══ APP TECHNICAL TABS ═══
+function showAT(n, btn) {
+  ['trend','momentum','volatility','volume','patterns'].forEach(x => {
+    const el = document.getElementById('at-' + x);
+    if (el) el.style.display = x === n ? 'block' : 'none';
+  });
+  document.querySelectorAll('#itabs .atab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ═══ SECTOR FILTER ═══
+let curSec = 'all';
+function fSec(s, btn) {
+  curSec = s;
+  document.querySelectorAll('#stabs .atab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderIDX();
+}
+
+// ═══ BILLING TOGGLE ═══
+function switchBilling() {
+  const yearly = document.getElementById('billingTgl').checked;
+  const p = yearly ? 'Rp 399.000' : 'Rp 42.150';
+  const pp = yearly ? 'Rp 399.000 <small>/ tahun</small>' : 'Rp 42.150 <small>/ bulan</small>';
+  const orig = yearly ? 'Normal Rp 1.011.600 — hemat 60%' : 'Normal Rp 84.300 — hemat 50%';
+  const sub = yearly ? 'Rp 1.011.600' : 'Rp 84.300';
+  const disc = yearly ? '−Rp 612.600' : '−Rp 42.150';
+  document.getElementById('lp-price').innerHTML = pp;
+  document.getElementById('lp-orig').textContent = orig;
+  document.getElementById('lco-big').innerHTML = p + ' <small style="font-size:13px;font-weight:400;color:var(--mu)">/' + (yearly?'tahun':'bulan') + '</small>';
+  document.getElementById('lco-sub').textContent = sub;
+  document.getElementById('lco-disc').textContent = disc;
+  document.getElementById('lco-tot').textContent = p;
+  document.getElementById('lco-btn').textContent = p;
+}
+function switchBilling2() {
+  const yearly = document.getElementById('billingTgl2').checked;
+  const p = yearly ? 'Rp 399.000' : 'Rp 42.150';
+  const pp = yearly ? 'Rp 399.000 <small>/ tahun</small>' : 'Rp 42.150 <small>/ bulan</small>';
+  const orig = yearly ? 'Normal Rp 1.011.600 — hemat 60%' : 'Normal Rp 84.300 — hemat 50%';
+  document.getElementById('ap-price').innerHTML = pp;
+  document.getElementById('ap-orig').textContent = orig;
+  document.getElementById('ap-big').innerHTML = p + ' <small style="font-size:13px;font-weight:400;color:var(--mu)">/' + (yearly?'tahun':'bulan') + '</small>';
+  document.getElementById('ap-sub').textContent = yearly ? 'Rp 1.011.600' : 'Rp 84.300';
+  document.getElementById('ap-disc').textContent = yearly ? '−Rp 612.600' : '−Rp 42.150';
+  document.getElementById('ap-tot').textContent = p;
+  document.getElementById('ap-btn').textContent = p;
+}
+
+// ═══ CLOCK ═══
+setInterval(() => {
+  document.getElementById('clk').textContent =
+    new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}, 1000);
+
+// ═══ UTILS ═══
+const fP = n => {
+  if (!n && n !== 0) return '—';
+  if (n >= 1000) return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  if (n >= 1) return '$' + n.toFixed(4);
+  if (n >= 0.0001) return '$' + n.toFixed(6);
+  return '$' + n.toFixed(8);
+};
+const fM = n => {
+  if (!n) return '—';
+  if (n >= 1e12) return '$' + (n/1e12).toFixed(2) + 'T';
+  if (n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+  return '$' + n.toFixed(0);
+};
+const bg = n => {
+  if (n == null) return '<span class="bge neu">—</span>';
+  const c = n >= 0 ? 'pos' : 'neg';
+  return `<span class="bge ${c}">${n >= 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+};
+
+// ═══ COINGECKO ═══
+const CG = 'https://api.coingecko.com/api/v3';
+let cache = [];
+
+async function loadCrypto() {
+  try {
+    const r = await fetch(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false&price_change_percentage=7d');
+    const d = await r.json();
+    cache = d;
+    renderDash(d); buildTicker(d); buildAlerts(d);
+  } catch(e) {
+    document.getElementById('tD').innerHTML = '<tr><td colspan="5" class="empty">⚠ Gagal load. Cek koneksi lalu refresh.</td></tr>';
+  }
+}
+
+async function loadCryptoFull() {
+  const tb = document.getElementById('tC');
+  tb.innerHTML = '<tr><td colspan="8" class="empty">Memuat 100 koin dari CoinGecko...</td></tr>';
+  try {
+    const r = await fetch(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=1h,7d');
+    const d = await r.json();
+    tb.innerHTML = d.map((c, i) => {
+      const sym0 = c.symbol ? c.symbol[0].toUpperCase() : '?';
+      return `<tr>
+        <td class="rk">${c.market_cap_rank || i+1}</td>
+        <td><div class="ci"><div class="cimg"><img src="${c.image}" width="22" height="22" style="border-radius:50%" onerror="this.parentElement.textContent='${sym0}'"></div><div><div class="cn">${c.name}</div><div class="cs3">${c.symbol.toUpperCase()}</div></div></div></td>
+        <td class="pr">${fP(c.current_price)}</td>
+        <td>${bg(c.price_change_percentage_1h_in_currency)}</td>
+        <td>${bg(c.price_change_percentage_24h)}</td>
+        <td>${bg(c.price_change_percentage_7d_in_currency)}</td>
+        <td class="mc">${fM(c.market_cap)}</td>
+        <td class="mc">${fM(c.total_volume)}</td>
+      </tr>`;
+    }).join('');
+    const up = d.filter(c => c.price_change_percentage_24h > 0).length;
+    const dn = d.filter(c => c.price_change_percentage_24h < 0).length;
+    const top = [...d].sort((a,b) => b.price_change_percentage_24h - a.price_change_percentage_24h)[0];
+    document.getElementById('cu').textContent = up;
+    document.getElementById('cd').textContent = dn;
+    document.getElementById('cg').textContent = top ? top.symbol.toUpperCase() + ' +' + top.price_change_percentage_24h.toFixed(1) + '%' : '—';
+    document.getElementById('csub').textContent = 'CoinGecko · ' + d.length + ' koin · ' + new Date().toLocaleTimeString('id-ID');
+    cache = d.slice(0, 10);
+  } catch(e) {
+    tb.innerHTML = '<tr><td colspan="8" class="empty">⚠ API limit tercapai. Tunggu ±1 menit lalu refresh.</td></tr>';
+  }
+}
+
+function renderDash(data) {
+  document.getElementById('tD').innerHTML = data.map((c, i) => {
+    const sym0 = c.symbol ? c.symbol[0].toUpperCase() : '?';
+    return `<tr>
+      <td class="rk">${c.market_cap_rank || i+1}</td>
+      <td><div class="ci"><div class="cimg"><img src="${c.image}" width="22" height="22" style="border-radius:50%" onerror="this.parentElement.textContent='${sym0}'"></div><div><div class="cn">${c.name}</div><div class="cs3">${c.symbol.toUpperCase()}</div></div></div></td>
+      <td class="pr">${fP(c.current_price)}</td>
+      <td>${bg(c.price_change_percentage_24h)}</td>
+      <td>${bg(c.price_change_percentage_7d_in_currency)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function buildTicker(data) {
+  const items = [...data, ...data].map(c => {
+    const ch = c.price_change_percentage_24h || 0;
+    return `<span class="ti"><span class="tis">${c.symbol.toUpperCase()}</span><span>${fP(c.current_price)}</span><span class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span></span>`;
+  }).join('');
+  document.getElementById('tt').innerHTML = items;
+}
+
+async function loadFG() {
+  try {
+    const r = await fetch('https://api.alternative.me/fng/?limit=30');
+    const d = (await r.json()).data;
+    const v = parseInt(d[0].value), lb = d[0].value_classification;
+    document.getElementById('g-fg').textContent = v;
+    document.getElementById('g-fgl').textContent = lb;
+    const col = v >= 75 ? 'var(--gr)' : v >= 55 ? '#84cc16' : v >= 45 ? 'var(--am)' : v >= 25 ? 'var(--am)' : 'var(--rd)';
+    document.getElementById('g-fgl').className = 'sc ' + (v >= 55 ? 'pos' : v >= 45 ? 'neu' : 'neg');
+    document.getElementById('fgn').textContent = v;
+    document.getElementById('fgl').textContent = lb;
+    document.getElementById('fgn').style.color = col;
+    document.getElementById('fgc').style.borderColor = col;
+    if (d[1]) document.getElementById('fgy').textContent = d[1].value + ' · ' + d[1].value_classification;
+    if (d[7]) document.getElementById('fgw').textContent = d[7].value + ' · ' + d[7].value_classification;
+    if (d[29]) document.getElementById('fgm').textContent = d[29].value + ' · ' + d[29].value_classification;
+  } catch(e) {}
+}
+
+async function loadGlobal() {
+  try {
+    const r = await fetch(CG + '/global');
+    const d = (await r.json()).data;
+    document.getElementById('g-mc').textContent = fM(d.total_market_cap.usd);
+    document.getElementById('g-vl').textContent = fM(d.total_volume.usd);
+    document.getElementById('g-bt').textContent = d.market_cap_percentage.btc.toFixed(1) + '%';
+    const ch = d.market_cap_change_percentage_24h_usd;
+    const el = document.getElementById('g-mc-c');
+    el.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
+    el.className = 'sc ' + (ch >= 0 ? 'pos' : 'neg');
+  } catch(e) {}
+}
+
+function buildAlerts(data) {
+  const al = [];
+  data.forEach(c => {
+    const ch = c.price_change_percentage_24h || 0;
+    if (ch > 20) al.push({t:'g', m:`🚀 ${c.symbol.toUpperCase()} naik +${ch.toFixed(1)}% dalam 24h — momentum sangat kuat`});
+    else if (ch < -20) al.push({t:'r', m:`⚠️ ${c.symbol.toUpperCase()} turun ${ch.toFixed(1)}% — tekanan jual besar`});
+    else if (ch > 10) al.push({t:'a', m:`📈 ${c.symbol.toUpperCase()} +${ch.toFixed(1)}% — watch for continuation`});
+    else if (ch < -10) al.push({t:'a', m:`📉 ${c.symbol.toUpperCase()} ${ch.toFixed(1)}% — potensi oversold bounce`});
+  });
+  if (!al.length) {
+    al.push({t:'g', m:'Market relatif stabil — tidak ada pergerakan ekstrem 24h terakhir'});
+    al.push({t:'a', m:'Monitor volume BTC untuk konfirmasi breakout dari range'});
+    al.push({t:'a', m:'Fear & Greed Index bisa jadi panduan sentiment pasar saat ini'});
+  }
+  document.getElementById('alts').textContent = 'Update ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('alist').innerHTML = al.slice(0, 6).map(a =>
+    `<div class="ai"><div class="adot ${a.t}"></div><div class="at">${a.m}</div></div>`
+  ).join('');
+}
+
+// ═══ IDX DATA ═══
+const IDX = [
+  {code:'BBCA',name:'Bank Central Asia',p:9400,cp:0.53,vol:'89.2M',pe:24.1,sec:'perbankan'},
+  {code:'BBRI',name:'Bank Rakyat Indonesia',p:4270,cp:-0.70,vol:'210.5M',pe:13.2,sec:'perbankan'},
+  {code:'BMRI',name:'Bank Mandiri',p:6050,cp:1.26,vol:'132.1M',pe:11.8,sec:'perbankan'},
+  {code:'BNGA',name:'Bank CIMB Niaga',p:1435,cp:1.06,vol:'58.3M',pe:8.4,sec:'perbankan'},
+  {code:'TLKM',name:'Telkom Indonesia',p:3120,cp:-1.27,vol:'55.3M',pe:12.3,sec:'telko'},
+  {code:'EXCL',name:'XL Axiata',p:2170,cp:0.93,vol:'22.1M',pe:18.7,sec:'telko'},
+  {code:'ASII',name:'Astra International',p:4750,cp:0.53,vol:'44.8M',pe:8.9,sec:'konsumer'},
+  {code:'UNVR',name:'Unilever Indonesia',p:2340,cp:0.86,vol:'18.9M',pe:21.3,sec:'konsumer'},
+  {code:'ICBP',name:'Indofood CBP',p:10325,cp:0.73,vol:'8.7M',pe:16.4,sec:'konsumer'},
+  {code:'GOTO',name:'GoTo Gojek Tokopedia',p:68,cp:-2.86,vol:'1.2B',pe:-1,sec:'teknologi'},
+  {code:'EMTK',name:'Elang Mahkota',p:1145,cp:1.33,vol:'12.4M',pe:22.5,sec:'teknologi'},
+  {code:'BREN',name:'Barito Renewables',p:9225,cp:1.37,vol:'8.1M',pe:45.2,sec:'energi'},
+  {code:'ADRO',name:'Adaro Andalan',p:2580,cp:-2.09,vol:'33.7M',pe:4.8,sec:'energi'},
+  {code:'ANTM',name:'Aneka Tambang',p:1590,cp:1.92,vol:'42.1M',pe:16.7,sec:'energi'},
+  {code:'PTBA',name:'Bukit Asam',p:2890,cp:-1.20,vol:'19.4M',pe:6.2,sec:'energi'},
+  {code:'PWON',name:'Pakuwon Jati',p:392,cp:1.03,vol:'88.5M',pe:9.1,sec:'properti'},
+  {code:'BSDE',name:'Bumi Serpong Damai',p:1075,cp:-1.38,vol:'31.2M',pe:14.6,sec:'properti'},
+  {code:'SMGR',name:'Semen Indonesia',p:4470,cp:-0.45,vol:'9.3M',pe:18.2,sec:'properti'},
+];
+
+function tickIDX() {
+  IDX.forEach(s => {
+    const mv = (Math.random() - 0.48) * 0.004;
+    s.p = Math.round(s.p * (1 + mv));
+    s.cp = parseFloat((mv * 100).toFixed(2));
+  });
+  const mv2 = (Math.random() - 0.49) * 0.001;
+  const iv = document.getElementById('iv');
+  if (iv) {
+    const base = parseFloat(iv.textContent.replace(/\./g,'').replace(',','.')) || 7245;
+    iv.textContent = Math.round(base * (1 + mv2)).toLocaleString('id-ID');
+    const ic = document.getElementById('ic');
+    ic.textContent = (mv2 >= 0 ? '+' : '') + (mv2 * 100).toFixed(2) + '%';
+    ic.className = 'sc ' + (mv2 >= 0 ? 'pos' : 'neg');
+  }
+}
+
+function renderIDX() {
+  const filt = curSec === 'all' ? IDX : IDX.filter(s => s.sec === curSec);
+  const mini = document.getElementById('tM');
+  if (mini) mini.innerHTML = IDX.slice(0, 6).map(s =>
+    `<tr><td><b>${s.code}</b><span class="itag2" style="margin-left:4px">IDX</span></td>
+    <td class="pr">${s.p.toLocaleString('id-ID')}</td>
+    <td>${bg(s.cp)}</td>
+    <td class="mc">${s.vol}</td></tr>`
+  ).join('');
+  const tb = document.getElementById('tI');
+  if (!tb) return;
+  tb.innerHTML = filt.map((s, i) =>
+    `<tr><td class="rk">${i+1}</td>
+    <td><b>${s.code}</b><span class="itag2" style="margin-left:4px">IDX</span></td>
+    <td class="pr">${s.p.toLocaleString('id-ID')}</td>
+    <td>${bg(s.cp)}</td>
+    <td class="mc">${s.vol}</td>
+    <td style="font-size:11px">${s.pe > 0 ? s.pe.toFixed(1) + 'x' : '<span style="color:var(--rd)">N/A</span>'}</td>
+    <td><span class="stag">${s.sec}</span></td></tr>`
+  ).join('');
+}
+
+// ═══ HEATMAP ═══
+function buildHm() {
+  const hc = document.getElementById('hmC');
+  if (cache.length) {
+    hc.innerHTML = cache.slice(0, 40).map(c => {
+      const ch = c.price_change_percentage_24h || 0;
+      const a = Math.min(0.88, 0.18 + (Math.abs(ch) / 20) * 0.65);
+      const bk = ch >= 0 ? `rgba(0,232,122,${a})` : `rgba(255,61,90,${a})`;
+      const tc = ch >= 0 ? '#012214' : '#3a0010';
+      return `<div class="hc" style="background:${bk}">
+        <div class="hs" style="color:${tc}">${c.symbol.toUpperCase()}</div>
+        <div class="hg2" style="color:${tc}">${ch>=0?'+':''}${ch.toFixed(1)}%</div>
+        <div class="hm2" style="color:${tc}">${fM(c.market_cap)}</div>
+      </div>`;
+    }).join('');
+  } else {
+    hc.innerHTML = '<div class="empty">Buka halaman Dashboard terlebih dahulu untuk load data crypto.</div>';
+  }
+  document.getElementById('hmI').innerHTML = IDX.map(s => {
+    const a = Math.min(0.88, 0.18 + (Math.abs(s.cp) / 5) * 0.6);
+    const bk = s.cp >= 0 ? `rgba(0,232,122,${a})` : `rgba(255,61,90,${a})`;
+    const tc = s.cp >= 0 ? '#012214' : '#3a0010';
+    return `<div class="hc" style="background:${bk}">
+      <div class="hs" style="color:${tc}">${s.code}</div>
+      <div class="hg2" style="color:${tc}">${s.cp>=0?'+':''}${s.cp.toFixed(2)}%</div>
+      <div class="hm2" style="color:${tc}">Rp ${(s.p/1000).toFixed(1)}K</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ PAYMENT FORM ═══
+function fc(el) { let v = el.value.replace(/\D/g,'').substring(0,16); el.value = v.replace(/(.{4})/g,'$1 ').trim(); }
+function fe(el) { let v = el.value.replace(/\D/g,'').substring(0,4); if (v.length>=3) v=v.substring(0,2)+' / '+v.substring(2); el.value=v; }
+function pay(eId, cnId) {
+  const e = document.getElementById(eId).value;
+  if (!e || !e.includes('@')) { alert('Masukkan email yang valid.'); return; }
+  const cn = document.getElementById(cnId).value.replace(/\s/g,'');
+  if (cn.length < 16) { alert('Nomor kartu harus 16 digit.'); return; }
+  alert('✅ Siap integrasi!\n\nGanti fungsi pay() dengan:\n• window.snap.pay("TOKEN") — Midtrans\n• stripe.redirectToCheckout() — Stripe\n\nuntuk proses pembayaran nyata.');
+}
+
+// ═══ BOOT ═══
+async function boot() {
+  document.getElementById('lm').textContent = 'Memuat data global market...';
+  await loadGlobal();
+  document.getElementById('lm').textContent = 'Memuat harga crypto...';
+  await loadCrypto();
+  document.getElementById('lm').textContent = 'Memuat Fear & Greed Index...';
+  await loadFG();
+  renderIDX();
+  setTimeout(() => {
+    const l = document.getElementById('ld');
+    l.classList.add('out');
+    setTimeout(() => l.remove(), 600);
+  }, 1600);
+  setInterval(async () => { await loadCrypto(); await loadGlobal(); }, 30000);
+  setInterval(() => { tickIDX(); renderIDX(); }, 5000);
+}
+boot();
+</script>
+</body>
+</html>
